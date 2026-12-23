@@ -1,0 +1,27 @@
+{
+  // The clone step of the build in the site's own repository, which its vite.config.ts runs.
+  "entry": ["clones-main.ts"],
+  // The Vitest config loads Nuxt, whose modules write their log to stdout, in front of knip's
+  // report. So knip runs no config, and takes the tests that it names.
+  "vitest": { "config": [], "entry": ["vitest.config.ts", "**/*.test.ts"] },
+  "ignoreDependencies": [
+    // `nuxt typecheck`, in the typecheck task of vite.config.ts, runs vue-tsc.
+    "vue-tsc",
+    // The icon collection that Nuxt Icon loads by name.
+    "@iconify-json/lucide",
+    // The packages whose README the site shows, which nuxt.config.ts finds by their names. citty
+    // is a peer of command-line, and so is zod, which clones.ts uses itself.
+    "@magicians/command-line",
+    "citty",
+    "@magicians/filesystem",
+    "@magicians/git-repository",
+    "@magicians/test-utils",
+    "@magicians/ui",
+  ],
+  // In The Trunk, its playground:ui task runs ui's own Storybook, in ui's folder.
+  "ignoreBinaries": ["storybook"],
+  "rules": {
+    // In The Trunk, the catalog is the root's. A copy out writes each version in its place.
+    "catalogReferences": "off",
+  },
+}

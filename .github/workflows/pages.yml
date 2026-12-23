@@ -1,0 +1,52 @@
+name: Pages
+
+# Builds magicianstrunk.org on each push to main, and publishes it to GitHub Pages. A manual run
+# publishes main again, such as after the release of a package whose docs the site shows. The
+# build clones each package at the tag of the version that the site installs, and writes its
+# reference and ui's playground from the clones (see: the site's README).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# A newer run on main waits for the one before it, and none is cancelled while it publishes.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: voidzero-dev/setup-vp@cab1ab9eaff52d4857875f4f2c016e36af8f2c76 # v1.22.0
+        with:
+          node-version-file: .node-version
+          cache: true
+      - run: vp run build
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: .output/public
+
+  deploy:
+    name: Publish to Pages
+    needs: build
+    runs-on: ubuntu-latest
+    # GitHub makes this environment when Pages publishes from Actions, and lets only main reach it.
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

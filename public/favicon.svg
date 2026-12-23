@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <!-- Circular Profile Icon Background -->
+  <circle cx="250" cy="250" r="230" fill="#112233" />
+  <circle cx="250" cy="250" r="220" fill="none" stroke="#D4AF37" stroke-width="4" />
+  
+  <g transform="translate(110, 160)">
+    <!-- THE LUGGAGE (Discworld Trunk Body) -->
+    <!-- Main Chest Outlines -->
+    <rect x="20" y="40" width="240" height="150" rx="10" fill="none" stroke="#D4AF37" stroke-width="8" stroke-linejoin="round"/>
+    
+    <!-- Lid Definition -->
+    <path d="M 20 90 L 260 90" stroke="#D4AF37" stroke-width="8" stroke-linecap="round"/>
+    
+    <!-- Vertical Reinforcement Straps -->
+    <path d="M 60 40 L 60 190" stroke="#D4AF37" stroke-width="6"/>
+    <path d="M 220 40 L 220 190" stroke="#D4AF37" stroke-width="6"/>
+    
+    <!-- Center Lock Plate -->
+    <rect x="125" y="75" width="30" height="40" rx="4" fill="#112233" stroke="#D4AF37" stroke-width="6" />
+    <circle cx="140" cy="90" r="5" fill="#D4AF37"/>
+    <path d="M 140 95 L 140 108" stroke="#D4AF37" stroke-width="4" stroke-linecap="round"/>
+    
+    <!-- Corner Metal Brackets -->
+    <path d="M 20 60 L 40 40" stroke="#D4AF37" stroke-width="6"/>
+    <path d="M 260 60 L 240 40" stroke="#D4AF37" stroke-width="6"/>
+    <path d="M 20 170 L 40 190" stroke="#D4AF37" stroke-width="6"/>
+    <path d="M 260 170 L 240 190" stroke="#D4AF37" stroke-width="6"/>
+
+    <!-- Side Handles -->
+    <path d="M 20 115 C 5 115, 5 135, 20 135" fill="none" stroke="#D4AF37" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 260 115 C 275 115, 275 135, 260 135" fill="none" stroke="#D4AF37" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- THE FEET (Discworld's signature multiple little feet) -->
+    <!-- Foot 1 -->
+    <path d="M 40 190 C 40 215, 30 215, 30 215" fill="none" stroke="#D4AF37" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="30" cy="215" r="3" fill="#D4AF37"/>
+    <circle cx="35" cy="215" r="2.5" fill="#D4AF37"/>
+    
+    <!-- Foot 2 -->
+    <path d="M 75 190 C 75 215, 65 215, 65 215" fill="none" stroke="#D4AF37" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="65" cy="215" r="3" fill="#D4AF37"/>
+    <circle cx="70" cy="215" r="2.5" fill="#D4AF37"/>
+    
+    <!-- Foot 3 -->
+    <path d="M 110 190 C 110 215, 100 215, 100 215" fill="none" stroke="#D4AF37" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="100" cy="215" r="3" fill="#D4AF37"/>
+    <circle cx="105" cy="215" r="2.5" fill="#D4AF37"/>
+    
+    <!-- Foot 4 -->
+    <path d="M 145 190 C 145 215, 135 215, 135 215" fill="none" stroke="#D4AF37" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="135" cy="215" r="3" fill="#D4AF37"/>
+    <circle cx="140" cy="215" r="2.5" fill="#D4AF37"/>
+
+    <!-- Foot 5 -->
+    <path d="M 180 190 C 180 215, 170 215, 170 215" fill="none" stroke="#D4AF37" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="170" cy="215" r="3" fill="#D4AF37"/>
+    <circle cx="175" cy="215" r="2.5" fill="#D4AF37"/>
+
+    <!-- Foot 6 -->
+    <path d="M 215 190 C 215 215, 205 215, 205 215" fill="none" stroke="#D4AF37" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="205" cy="215" r="3" fill="#D4AF37"/>
+    <circle cx="210" cy="215" r="2.5" fill="#D4AF37"/>
+
+    <!-- Foot 7 -->
+    <path d="M 245 190 C 245 215, 235 215, 235 215" fill="none" stroke="#D4AF37" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="235" cy="215" r="3" fill="#D4AF37"/>
+    <circle cx="240" cy="215" r="2.5" fill="#D4AF37"/>
+  </g>
+</svg>
