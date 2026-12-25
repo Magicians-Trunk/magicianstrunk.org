@@ -114,7 +114,7 @@ describe('the clones of the shared packages', () => {
       '.: git clone --depth 1 --branch config-v0.1.0 https://github.com/Magicians-Trunk/config /site/clones/config',
       '/site/clones/config: git rev-parse HEAD',
       '/site/clones/config: vp install --frozen-lockfile',
-      '/site/clones/config: vp run docs:reference',
+      '/site/clones/config: vp run docs:reference --treatValidationWarningsAsErrors false',
     ]);
     expect(said).toEqual([
       `config: cloned config-v0.1.0 at ${COMMIT}, the commit that npm's provenance names.`,
