@@ -128,6 +128,12 @@ export function provenanceCommit(name: string, version: string, attestations: un
 }
 
 /**
+ * TypeDoc's option that lets it write a reference with warnings in it. A release never changes, so a
+ * warning about one, such as a type that its reference leaves out, does not stop the site's build.
+ */
+const KEEPS_WARNINGS = ['--treatValidationWarningsAsErrors', 'false'];
+
+/**
  * Clones the shared package `name` at the tag of `version` into `folder`, and checks the commit
  * against npm's provenance. Then it installs the clone, and writes its reference. The clone of the
  * {@link PLAYGROUND} package also builds, which writes its playground.
@@ -149,7 +155,7 @@ export async function cloneRelease(
   }
   say(`${name}: cloned ${tag} at ${commit}, the commit that npm's provenance names.`);
   await run('vp', ['install', '--frozen-lockfile'], folder);
-  await run('vp', ['run', 'docs:reference'], folder);
+  await run('vp', ['run', 'docs:reference', ...KEEPS_WARNINGS], folder);
   if (name === PLAYGROUND) {
     await run('vp', ['run', 'build'], folder);
   }
