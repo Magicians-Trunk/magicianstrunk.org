@@ -1,9 +1,10 @@
 name: Pages
 
-# Builds magicianstrunk.org on each push to main, and publishes it to GitHub Pages. A manual run
-# publishes main again, such as after the release of a package whose docs the site shows. The
-# build clones each package at the tag of the version that the site installs, and writes its
-# reference and ui's playground from the clones (see: the site's README).
+# Builds magicianstrunk.org on each push to main, and publishes it to GitHub Pages. The build clones
+# each package at the tag of the version that the site installs, and writes its reference and ui's
+# playground from the clones (see: the site's README). package.json pins each of those versions, so a
+# manual run publishes the same docs again. The docs of a new release go out with the push to main
+# that changes its version in package.json.
 on:
   push:
     branches: [main]
