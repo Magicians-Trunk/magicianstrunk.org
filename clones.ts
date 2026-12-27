@@ -101,6 +101,15 @@ export type CloneSources = {
   say: (line: string) => void;
 };
 
+/** The JSON at `url`. An answer that is an error stops the build, and names `url` and its status. */
+export async function fetchJson(url: string): Promise<unknown> {
+  const answer = await fetch(url);
+  if (!answer.ok) {
+    throw new Error(`${url} answered ${answer.status}`);
+  }
+  return answer.json();
+}
+
 /**
  * The commit that npm's provenance names for the shared package `name` at `version`, from
  * `attestations`. The provenance must name the package's public repository and the tag of its
@@ -142,10 +151,12 @@ export async function cloneRelease(
   name: string,
   version: string,
   folder: string,
-  { fetchJson, run, say }: CloneSources,
+  sources: CloneSources,
 ): Promise<void> {
+  const { run, say } = sources;
   const tag = releaseTag(name, version);
-  const commit = provenanceCommit(name, version, await fetchJson(attestationsOf(name, version)));
+  const attestations = await sources.fetchJson(attestationsOf(name, version));
+  const commit = provenanceCommit(name, version, attestations);
   await run('git', ['clone', '--depth', '1', '--branch', tag, repositoryOf(name), folder], '.');
   const cloned = (await run('git', ['rev-parse', 'HEAD'], folder)).trim();
   if (cloned !== commit) {

@@ -89,7 +89,7 @@ export const docs: DocsConfig = {
 
 /**
  * magicianstrunk.org: the docs of the published shared packages, as a docs site from the shared docs
- * layer. It goes live only when the owner turns it on (see: Publishing, Sites).
+ * layer. Each push to the main of the site's own repository publishes it to GitHub Pages.
  */
 export default defineNuxtConfig({
   extends: ['@magicians/docs-site'],

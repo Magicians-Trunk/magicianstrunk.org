@@ -1,21 +1,12 @@
 import { execFile } from 'node:child_process';
 import { rm } from 'node:fs/promises';
 import { promisify } from 'node:util';
-import { SHARED, writeClones } from './clones.ts';
+import { fetchJson, SHARED, writeClones } from './clones.ts';
 
 const run = promisify(execFile);
 
 /** The most that a command of the build may print, such as an install's log: 64 MiB. */
 const MOST_PRINTED = 64 * 1024 * 1024;
-
-/** The JSON at `url`. */
-async function fetchJson(url: string): Promise<unknown> {
-  const answer = await fetch(url);
-  if (!answer.ok) {
-    throw new Error(`${url} answered ${answer.status}`);
-  }
-  return answer.json();
-}
 
 /** Runs `command` with `args` in `cwd`, and gives what it printed. */
 async function runIn(command: string, args: string[], cwd: string): Promise<string> {

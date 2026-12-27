@@ -1,10 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vite-plus/test';
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 import {
   attestationsOf,
   clonesFolder,
   cloneRelease,
+  fetchJson,
   installedFolder,
   isFromNpm,
   provenanceCommit,
@@ -76,6 +77,26 @@ function sources(cloned = COMMIT) {
   };
   return { fake, calls, said };
 }
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe('the fetch of the clone step', () => {
+  const url = attestationsOf('config', '0.1.0');
+
+  it('gives the JSON at a URL', async () => {
+    const fetched = vi.fn<typeof fetch>(() => Promise.resolve(Response.json({ attestations: [] })));
+    vi.stubGlobal('fetch', fetched);
+    await expect(fetchJson(url)).resolves.toEqual({ attestations: [] });
+    expect(fetched).toHaveBeenCalledExactlyOnceWith(url);
+  });
+
+  it('stops on an answer that is an error, and names the URL and the status', async () => {
+    vi.stubGlobal('fetch', () => Promise.resolve(Response.json({}, { status: 503 })));
+    await expect(fetchJson(url)).rejects.toThrow(`${url} answered 503`);
+  });
+});
 
 describe('the clones of the shared packages', () => {
   it('name the tag, the repository and the attestations of a release', () => {
