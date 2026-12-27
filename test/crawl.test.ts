@@ -28,6 +28,10 @@ const guidesOnly = siteNow({
   ),
 });
 
+/** Whether `url` leads to the reference of a shared package, which {@link guidesOnly} leaves out. */
+const leadsToReference = (url: string) =>
+  SHARED.some((name) => url.startsWith(`${docs.origin}/${name}/reference/`));
+
 const SITE = resolve(import.meta.dirname, '..');
 
 /** The shared package `name` as the site installs it, in its own node_modules. */
@@ -149,6 +153,11 @@ describe('magicianstrunk.org', () => {
   it('leads a link to the playground there', () => {
     const url = `${docs.origin}/ui/playground/`;
     expect(site.resolve(site.pages[0]!, url)).toBe('/ui/playground/');
+  });
+
+  it('has no dead link on any page but the references, other than the links to the references', () => {
+    // The site draws a dead link as its text, so the crawl never meets one.
+    expect(guidesOnly.dead.filter(({ url }) => !leadsToReference(url))).toEqual([]);
   });
 
   it('leads every link on every page but the references, crawled from the first, to a page and heading it has', async () => {
