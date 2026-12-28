@@ -1,4 +1,4 @@
-import { mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { linksOf } from '@magicians/docs-site/server/utils/markdown.ts';
@@ -107,6 +107,7 @@ describe('magicianstrunk.org', () => {
         root: referenceOf(name),
         entries: ['api/README.md'],
         split: false,
+        package: installedAt(name),
       });
     }
   });
@@ -127,6 +128,16 @@ describe('magicianstrunk.org', () => {
       const pages = site.pages.filter((page) => page.source.file.startsWith(installedAt(name)));
       expect(pages[0]!.route).toBe(`/${name}`);
       expect(pages.every((page) => page.route.startsWith(`/${name}`))).toBe(true);
+    }
+  });
+
+  it('shows the version of each package it installs on its pages, and none on its own', () => {
+    for (const { path, package: documented } of site.navigation) {
+      const name = SHARED.find((each) => `${path}/`.startsWith(`/${each}/`));
+      const manifest: unknown =
+        name && JSON.parse(readFileSync(join(installedAt(name), 'package.json'), 'utf8'));
+      expect(manifest ?? {}).toMatchObject(documented ?? {});
+      expect(documented?.name).toBe(name && `@magicians/${name}`);
     }
   });
 

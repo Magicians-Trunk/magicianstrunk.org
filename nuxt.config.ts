@@ -51,7 +51,8 @@ export const playgroundFolder = (site: string, uiFolder: string) =>
  * package's name without its scope, split into pages at its headings. The reference of each package in
  * SHARED, from its {@link referenceFolder}, is under the package's folder name and /reference. A
  * reference shows only once the build writes it. Each practice is a page of its
- * own, at the top under its file name without `.md`.
+ * own, at the top under its file name without `.md`. Each page of a package shows the version that the
+ * site installs.
  *
  * The site serves ui's playground, its static Storybook, at /ui/playground/, from its
  * {@link playgroundFolder}.
@@ -63,7 +64,12 @@ export const docs: DocsConfig = {
     ...Object.fromEntries(
       SHARED.map((name) => [
         `/${name}`,
-        { root: installedFolder(`@magicians/${name}`), entries: ['README.md'], split: true },
+        {
+          root: installedFolder(`@magicians/${name}`),
+          entries: ['README.md'],
+          split: true,
+          package: installedFolder(`@magicians/${name}`),
+        },
       ]),
     ),
     // A book's pages are under its route and their path in its folder, so this one's are at the top.
@@ -75,6 +81,7 @@ export const docs: DocsConfig = {
           root: referenceFolder(import.meta.dirname, name, installedFolder(`@magicians/${name}`)),
           entries: ['api/README.md'],
           split: false,
+          package: installedFolder(`@magicians/${name}`),
         },
       ]),
     ),
