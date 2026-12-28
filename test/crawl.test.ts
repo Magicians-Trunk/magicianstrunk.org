@@ -1,6 +1,7 @@
 import { mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { linksOf } from '@magicians/docs-site/server/utils/markdown.ts';
 import { siteNow } from '@magicians/docs-site/server/utils/read.ts';
 import { inOrder } from '@magicians/docs-site/server/utils/site.ts';
 import { crawl } from '@magicians/docs-site/testing/crawl.ts';
@@ -153,6 +154,17 @@ describe('magicianstrunk.org', () => {
   it('leads a link to the playground there', () => {
     const url = `${docs.origin}/ui/playground/`;
     expect(site.resolve(site.pages[0]!, url)).toBe('/ui/playground/');
+  });
+
+  it("links ui's playground from a page of ui", () => {
+    const linking = site.pages.filter(
+      (page) =>
+        page.source.file === join(installedAt('ui'), 'README.md') &&
+        page.nodes
+          .flatMap((node) => linksOf(node))
+          .some(({ url }) => site.resolve(page, url) === '/ui/playground/'),
+    );
+    expect(linking).not.toEqual([]);
   });
 
   it('has no dead link on any page but the references, other than the links to the references', () => {
