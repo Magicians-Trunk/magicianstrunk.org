@@ -20,7 +20,7 @@
     "@magicians/config": "0.2.0",
     "@magicians/docs-site": "0.4.0",
     "@magicians/filesystem": "0.3.0",
-    "@magicians/git-repository": "0.1.0",
+    "@magicians/git-repository": "0.2.0",
     "@magicians/test-utils": "0.2.0",
     "@magicians/ui": "0.4.0",
     "@nuxt/test-utils": "4.5.0",
