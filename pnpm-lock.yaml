@@ -47,8 +47,8 @@ importers:
         specifier: 1.2.139
         version: 1.2.139
       '@magicians/command-line':
-        specifier: 0.1.0
-        version: 0.1.0(citty@0.2.2)(zod@4.6.7)
+        specifier: 0.2.0
+        version: 0.2.0(citty@0.2.2)(zod@4.6.7)
       '@magicians/config':
         specifier: 0.2.0
         version: 0.2.0(3a3e4277cded72b86ab35508906e2516)
@@ -841,6 +841,12 @@ packages:
 
   '@magicians/command-line@0.1.0':
     resolution: {integrity: sha512-Ceml+4TLxAHDu+Tlq5odfDhehw1BooHREG3Z90nD7GeF6gvnU23puRTK4kbxyqHWRmJXg8JPdN9UovuaATY1pQ==}
+    peerDependencies:
+      citty: ^0.2.2
+      zod: ^4.6.7
+
+  '@magicians/command-line@0.2.0':
+    resolution: {integrity: sha512-Bsr1NhOtNI6hR/jqTvwvkYOt2mROxJnT/hq1R+GUqPSJ4BQqmp37JcZ/M7L5TDf+him2FC/eyFvDST10POc9ZA==}
     peerDependencies:
       citty: ^0.2.2
       zod: ^4.6.7
@@ -7828,6 +7834,11 @@ snapshots:
     optional: true
 
   '@magicians/command-line@0.1.0(citty@0.2.2)(zod@4.6.7)':
+    dependencies:
+      citty: 0.2.2
+      zod: 4.6.7
+
+  '@magicians/command-line@0.2.0(citty@0.2.2)(zod@4.6.7)':
     dependencies:
       citty: 0.2.2
       zod: 4.6.7

@@ -16,7 +16,7 @@
   },
   "devDependencies": {
     "@iconify-json/lucide": "1.2.139",
-    "@magicians/command-line": "0.1.0",
+    "@magicians/command-line": "0.2.0",
     "@magicians/config": "0.2.0",
     "@magicians/docs-site": "0.3.0",
     "@magicians/filesystem": "0.3.0",
