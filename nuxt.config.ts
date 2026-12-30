@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import type { DocsConfig } from '@magicians/docs-site/shared/docs.ts';
 import { defineNuxtConfig } from 'nuxt/config';
+import { nuxt } from '@magicians/config/nuxt';
 import { clonesFolder, installedFolder, isFromNpm, PLAYGROUND, SHARED } from './clones.ts';
 
 const installed = createRequire(import.meta.url);
@@ -99,6 +100,7 @@ export const docs: DocsConfig = {
  * layer. Each push to the main of the site's own repository publishes it to GitHub Pages.
  */
 export default defineNuxtConfig({
+  ...nuxt,
   extends: ['@magicians/docs-site'],
   modules: ['@nuxt/test-utils/module'],
   app: { head: { link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }] } },
