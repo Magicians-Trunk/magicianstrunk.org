@@ -53,8 +53,8 @@ importers:
         specifier: 0.2.0
         version: 0.2.0(3a3e4277cded72b86ab35508906e2516)
       '@magicians/docs-site':
-        specifier: 0.3.0
-        version: 0.3.0(21c1632802c207b0c35e3b2821cb8b2f)
+        specifier: 0.4.0
+        version: 0.4.0(21c1632802c207b0c35e3b2821cb8b2f)
       '@magicians/filesystem':
         specifier: 0.3.0
         version: 0.3.0(tslib@2.8.1)
@@ -864,8 +864,8 @@ packages:
       '@vue/test-utils':
         optional: true
 
-  '@magicians/docs-site@0.3.0':
-    resolution: {integrity: sha512-SAsj2teszGu2XAyi6hFEED/9m6nyapiSwVW/VqSBC+l3LlgkcC9KJnpnFiaDkfC7UwgKC0z2s5nPkvo5+JA60w==}
+  '@magicians/docs-site@0.4.0':
+    resolution: {integrity: sha512-pikvMRPAzbZs3ugYiPGwzlLRMdiGA61cWzctnEqSaKx7SlV+nWNRTEvPdggF/68DC2M4fuUU6v1jeeUvH6r+Cw==}
     peerDependencies:
       '@nuxt/test-utils': ^4.5.0
       nuxt: ^4.7.1
@@ -886,16 +886,6 @@ packages:
   '@magicians/test-utils@0.1.0':
     resolution: {integrity: sha512-glcRQRkyipOvDoCnbxK6eD3oqMUgb0a3G05u5mCF/giHzRpJWgYIEAcTfTJJPSAxrMtr3Y57cI7OW/1aC7VaNw==}
     hasBin: true
-
-  '@magicians/ui@0.3.0':
-    resolution: {integrity: sha512-0cAuziLhKwJpSiV5cFGj5ruPwfntRw5QjBB/tL+hEBn1hy21ZBZFwagsv2O4WB52iRf3qp/rT0DRL9ZzcFAMGA==}
-    peerDependencies:
-      electron: ^45.7.0
-      nuxt: ^4.7.1
-      vue: ^3.5.47
-    peerDependenciesMeta:
-      electron:
-        optional: true
 
   '@magicians/ui@0.4.0':
     resolution: {integrity: sha512-EG5v7u9M7vfsxutm94VaJhPG06rngAkUzMBnV8tjQV5IlKrsrvgq012g5C/g9i67SW27WaVUX4fja4pe0odudQ==}
@@ -7855,10 +7845,10 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@magicians/docs-site@0.3.0(21c1632802c207b0c35e3b2821cb8b2f)':
+  '@magicians/docs-site@0.4.0(21c1632802c207b0c35e3b2821cb8b2f)':
     dependencies:
       '@iconify-json/lucide': 1.2.139
-      '@magicians/ui': 0.3.0(0459e19e3776be56327e41d9d7904f8b)
+      '@magicians/ui': 0.4.0(0459e19e3776be56327e41d9d7904f8b)
       '@nuxt/ui': 4.13.1(7b2eec05d7bc95d2988426c97edc4ce6)
       h3: 1.15.11
       hast-util-sanitize: 5.0.2
@@ -8025,117 +8015,6 @@ snapshots:
       zod: 4.6.7
     transitivePeerDependencies:
       - tslib
-
-  '@magicians/ui@0.3.0(0459e19e3776be56327e41d9d7904f8b)':
-    dependencies:
-      '@jsonforms/core': 3.9.0
-      '@jsonforms/vue': 3.9.0(@jsonforms/core@3.9.0)(vue@3.5.47(typescript@6.0.3))
-      '@magicians/filesystem': 0.2.0(tslib@2.8.1)
-      '@nuxt/ui': 4.13.1(7b2eec05d7bc95d2988426c97edc4ce6)
-      '@unovis/ts': 1.8.1
-      '@unovis/vue': 1.8.1(@unovis/ts@1.8.1)(vue@3.5.47(typescript@6.0.3))
-      '@vue-flow/core': 1.48.2(vue@3.5.47(typescript@6.0.3))
-      '@vue-flow/minimap': 1.5.4(@vue-flow/core@1.48.2(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))
-      nuxt: 4.7.1(1c3708c16227a297fdce0753ca1b56da)
-      tailwindcss: 4.3.5
-      vue: 3.5.47(typescript@6.0.3)
-      zod: 4.6.7
-    optionalDependencies:
-      electron: 45.7.0
-    transitivePeerDependencies:
-      - '@azure/app-configuration'
-      - '@azure/cosmos'
-      - '@azure/data-tables'
-      - '@azure/identity'
-      - '@azure/keyvault-secrets'
-      - '@azure/storage-blob'
-      - '@babel/parser'
-      - '@capacitor/preferences'
-      - '@deno/kv'
-      - '@devframes/agentic'
-      - '@farmfe/core'
-      - '@inertiajs/vue3'
-      - '@internationalized/date'
-      - '@internationalized/number'
-      - '@netlify/blobs'
-      - '@nuxt/content'
-      - '@oxc-project/types'
-      - '@planetscale/database'
-      - '@rsbuild/core'
-      - '@rspack/core'
-      - '@tanstack/charts'
-      - '@tiptap/core'
-      - '@tiptap/extension-bubble-menu'
-      - '@tiptap/extension-code'
-      - '@tiptap/extension-collaboration'
-      - '@tiptap/extension-drag-handle'
-      - '@tiptap/extension-drag-handle-vue-3'
-      - '@tiptap/extension-floating-menu'
-      - '@tiptap/extension-horizontal-rule'
-      - '@tiptap/extension-image'
-      - '@tiptap/extension-mention'
-      - '@tiptap/extension-node-range'
-      - '@tiptap/extension-placeholder'
-      - '@tiptap/markdown'
-      - '@tiptap/pm'
-      - '@tiptap/starter-kit'
-      - '@tiptap/suggestion'
-      - '@tiptap/vue-3'
-      - '@unhead/cli'
-      - '@upstash/redis'
-      - '@vercel/blob'
-      - '@vercel/functions'
-      - '@vercel/kv'
-      - '@vitejs/devtools-kit'
-      - '@vue/composition-api'
-      - ai
-      - async-validator
-      - aws4fetch
-      - axios
-      - bun-types-no-globals
-      - cac
-      - change-case
-      - confbox
-      - db0
-      - dotenv
-      - drauu
-      - embla-carousel
-      - esbuild
-      - eslint-plugin-better-tailwindcss
-      - focus-trap
-      - giget
-      - idb-keyval
-      - ioredis
-      - jiti
-      - joi
-      - jwt-decode
-      - lightningcss
-      - nitro
-      - nitropack
-      - nprogress
-      - ocache
-      - oxc-parser
-      - postcss
-      - qrcode
-      - react
-      - react-dom
-      - remix
-      - rolldown
-      - rollup
-      - sortablejs
-      - srvx
-      - subset-font
-      - superstruct
-      - tslib
-      - typescript
-      - universal-cookie
-      - unloader
-      - uploadthing
-      - valibot
-      - vite
-      - vue-router
-      - webpack
-      - yup
 
   '@magicians/ui@0.4.0(0459e19e3776be56327e41d9d7904f8b)':
     dependencies:
