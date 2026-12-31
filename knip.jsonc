@@ -1,6 +1,4 @@
 {
-  // The clone step of the build in the site's own repository, which its vite.config.ts runs.
-  "entry": ["clones-main.ts"],
   // The Vitest config loads Nuxt, whose modules write their log to stdout, in front of knip's
   // report. So knip runs no config, and takes the tests that it names.
   "vitest": { "config": [], "entry": ["vitest.config.ts", "**/*.test.ts"] },
@@ -10,9 +8,10 @@
     // The icon collection that Nuxt Icon loads by name.
     "@iconify-json/lucide",
     // The packages whose README the site shows, which nuxt.config.ts finds by their names. citty
-    // is a peer of command-line, and so is zod, which clones.ts uses itself.
+    // and zod are peers of command-line.
     "@magicians/command-line",
     "citty",
+    "zod",
     "@magicians/filesystem",
     "@magicians/git-repository",
     "@magicians/test-utils",

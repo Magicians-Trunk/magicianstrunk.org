@@ -1,8 +1,15 @@
+import { createJiti } from 'jiti';
 import { defineConfig } from 'vite-plus';
 import { checkTasks } from '@magicians/config/check-tasks';
 import { fmt } from '@magicians/config/format';
 import { lint } from '@magicians/config/lint';
-import { installedFolder, isFromNpm, PLAYGROUND, SHARED } from './clones.ts';
+import type * as Clones from '@magicians/docs-site/clones/clones.ts';
+import { PLAYGROUND, SHARED } from './shared.ts';
+
+/** docs-site's clones, through jiti, as Nuxt loads a layer: Node runs no TypeScript from npm's. */
+const { installedFolder, isFromNpm } = await createJiti(import.meta.url).import<typeof Clones>(
+  '@magicians/docs-site/clones/clones.ts',
+);
 
 const tasks = checkTasks(import.meta.dirname, {
   build: 'nuxt generate',
@@ -37,14 +44,23 @@ const inTheTrunk = {
 /**
  * The task that writes what the site's build reads first, in its own repository: the clones of the
  * packages, each at the tag of the version that the site installs, with each reference and ui's
- * playground (see: clones.ts).
+ * playground (see: @magicians/docs-site, clones/main.ts).
  */
 const inItsOwnRepository = {
-  tasks: { clones: { command: 'node clones-main.ts', cache: false } },
+  tasks: {
+    clones: {
+      command: [
+        'jiti ./node_modules/@magicians/docs-site/clones/main.ts',
+        ...SHARED.map((name) => `@magicians/${name}`),
+        `--build @magicians/${PLAYGROUND}`,
+      ].join(' '),
+      cache: false,
+    },
+  },
   dependsOn: ['clones'],
 };
 
-const before = isFromNpm(installedFolder(`@magicians/${PLAYGROUND}`))
+const before = isFromNpm(installedFolder(import.meta.dirname, `@magicians/${PLAYGROUND}`))
   ? inItsOwnRepository
   : inTheTrunk;
 

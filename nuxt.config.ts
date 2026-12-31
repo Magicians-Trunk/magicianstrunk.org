@@ -4,7 +4,13 @@ import { join } from 'node:path';
 import type { DocsConfig } from '@magicians/docs-site/shared/docs.ts';
 import { defineNuxtConfig } from 'nuxt/config';
 import { nuxt } from '@magicians/config/nuxt';
-import { clonesFolder, installedFolder, isFromNpm, PLAYGROUND, SHARED } from './clones.ts';
+import {
+  clonesFolder,
+  installedFolder,
+  isFromNpm,
+  referenceFolder,
+} from '@magicians/docs-site/clones/clones.ts';
+import { PLAYGROUND, SHARED } from './shared.ts';
 
 const installed = createRequire(import.meta.url);
 
@@ -28,13 +34,8 @@ export function practicesFolder(site: string): string {
     : join(site, '../../../docs/standards/github');
 }
 
-/**
- * The folder of the reference of the shared package `name`, which the site installs at `packageFolder`,
- * from the site's folder `site`: in The Trunk, where the package's `vp run docs:reference` writes
- * it, and in the site's own repository, in the package's clone, since the npm package holds none.
- */
-export const referenceFolder = (site: string, name: string, packageFolder: string) =>
-  join(isFromNpm(packageFolder) ? join(clonesFolder(site), name) : packageFolder, 'docs/reference');
+/** The folder of the shared package `name` as the site installs it. */
+const installedAt = (name: string) => installedFolder(import.meta.dirname, `@magicians/${name}`);
 
 /**
  * The folder of ui's playground, its static Storybook, from the site's folder `site`, with
@@ -50,7 +51,7 @@ export const playgroundFolder = (site: string, uiFolder: string) =>
  * magicianstrunk.org's books. The site's own README, which links each shared package, is at the top
  * of the site. Each shared package's README, from the package as the site installs it, is under the
  * package's name without its scope, split into pages at its headings. The reference of each package in
- * SHARED, from its {@link referenceFolder}, is under the package's folder name and /reference. A
+ * SHARED, from its `referenceFolder`, is under the package's folder name and /reference. A
  * reference shows only once the build writes it. Each practice is a page of its
  * own, at the top under its file name without `.md`. Each page of a package shows the version that the
  * site installs.
@@ -66,10 +67,10 @@ export const docs: DocsConfig = {
       SHARED.map((name) => [
         `/${name}`,
         {
-          root: installedFolder(`@magicians/${name}`),
+          root: installedAt(name),
           entries: ['README.md'],
           split: true,
-          package: installedFolder(`@magicians/${name}`),
+          package: installedAt(name),
         },
       ]),
     ),
@@ -79,19 +80,16 @@ export const docs: DocsConfig = {
       SHARED.map((name) => [
         `/${name}/reference`,
         {
-          root: referenceFolder(import.meta.dirname, name, installedFolder(`@magicians/${name}`)),
+          root: referenceFolder(import.meta.dirname, `@magicians/${name}`, installedAt(name)),
           entries: ['api/README.md'],
           split: false,
-          package: installedFolder(`@magicians/${name}`),
+          package: installedAt(name),
         },
       ]),
     ),
   },
   served: {
-    '/ui/playground/': playgroundFolder(
-      import.meta.dirname,
-      installedFolder(`@magicians/${PLAYGROUND}`),
-    ),
+    '/ui/playground/': playgroundFolder(import.meta.dirname, installedAt(PLAYGROUND)),
   },
 };
 

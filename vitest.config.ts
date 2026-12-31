@@ -18,8 +18,6 @@ export default createVitestConfig({
       include: ['*.ts'],
       exclude: [
         '**/*.test.ts',
-        // The node command of the clone step, which runs git, vp and the network as it loads.
-        'clones-main.ts',
         // The settings of the checks, which the tests run by and never load themselves.
         'vite.config.ts',
         'vitest.config.ts',
